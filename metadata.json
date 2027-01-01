@@ -1,0 +1,6 @@
+{
+  "name": "BedQuest",
+  "description": "Rest your body, grow your progress. A cozy single-player productivity game for bed rest where small daily activities earn XP and grow a pixel art plant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
