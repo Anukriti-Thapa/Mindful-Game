@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Check, ChevronDown, ChevronUp, Trash2 } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, ChevronUp, PenLine, Trash2 } from 'lucide-react';
 import { Quest } from '../data/quests';
 
 interface QuestCardProps {
   quest: Quest;
   completed: boolean;
+  inAppAction?: { label: string; kind: 'journal' | 'reader' };
+  onOpenInApp?: (quest: Quest) => void;
   onComplete: (quest: Quest) => void;
   onSkip?: (questId: string) => void;
   onDeleteCustom?: (questId: string) => void;
@@ -13,6 +15,8 @@ interface QuestCardProps {
 export function QuestCard({
   quest,
   completed,
+  inAppAction,
+  onOpenInApp,
   onComplete,
   onSkip,
   onDeleteCustom,
@@ -57,6 +61,23 @@ export function QuestCard({
               <>
                 <span aria-hidden="true">·</span>
                 <span>Custom</span>
+              </>
+            )}
+            {inAppAction && !completed && onOpenInApp && (
+              <>
+                <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={() => onOpenInApp(quest)}
+                  className="inline-flex items-center gap-1 font-semibold text-[#5A7A62] hover:text-[#3D5944] underline decoration-[#B8CBBF] underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5A7A62] rounded cursor-pointer"
+                >
+                  {inAppAction.kind === 'journal' ? (
+                    <PenLine className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                  {inAppAction.label}
+                </button>
               </>
             )}
             {quest.companion && !completed && (
